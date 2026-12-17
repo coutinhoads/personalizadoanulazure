@@ -49,8 +49,8 @@ fbq('trackSingle','1457204787817260','PageView');
 <title>Embalagens Personalizadas | Azure Embalagens</title>
 <meta name="description" content="Personalize embalagens para o seu negócio e transforme cada entrega em experiência de marca.">
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="preload" as="image" href="assets/banner.webp?v=20261117new" media="(min-width: 900px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/banner-800.webp?v=20261117new" media="(max-width: 899px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banner.jpg?v=20261117new" media="(min-width: 900px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/banner-800.jpg?v=20261117new" media="(max-width: 899px)" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Jost:wght@400;500;600&display=swap">
@@ -422,7 +422,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 
 /* Banner Páscoa Azure: arte enviada pela cliente, enquadramento por dispositivo. */
 @media (max-width: 899px) {
-  .hero { background:#faf7ef url('assets/banner-800.webp?v=20261117new') center bottom / cover no-repeat; }
+  .hero { background:#faf7ef url('assets/banner-800.jpg?v=20261117new') center bottom / cover no-repeat; }
   .hero > img { display:none; }
   .hero::after { background:linear-gradient(180deg,rgba(255,252,246,.50) 0%,rgba(255,252,246,.20) 38%,rgba(255,252,246,0) 72%); }
   .hero-inner { min-height:min(810px,92svh); align-items:flex-start; padding-block:clamp(7rem,15svh,10rem) 3rem; }
@@ -465,7 +465,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 <meta property="og:description" content="Personalize embalagens para o seu negócio e transforme cada entrega em experiência de marca.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="assets/banner.webp?v=20261117new">
+<meta property="og:image" content="assets/banner.jpg?v=20261117new">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
@@ -484,7 +484,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 </svg>
 
 <header class="hero">
-  <img src="assets/banner.webp?v=20261117new" width="1086" height="958" alt="Caixas personalizadas de Páscoa com ovos de chocolate e doces da Azure" fetchpriority="high" decoding="async">
+  <img src="assets/banner.jpg?v=20261117new" width="1086" height="958" alt="Caixa gaveta personalizada com doces" fetchpriority="high" decoding="async">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <div class="hero-logo"><img src="assets/logo-azure.png" width="236" height="146" alt="Azure Personalizados" decoding="async"></div>
@@ -571,7 +571,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 
   <section class="wrap section" id="sobre">
     <div class="about">
-      <img class="about-img" src="assets/quem-sou.webp" srcset="assets/quem-sou-720.webp 720w, assets/quem-sou.webp 1000w" sizes="(min-width: 768px) 55vw, 100vw" width="1000" height="1000" alt="Embalagem personalizada Azure, com destaque para a marca" loading="lazy" decoding="async">
+      <img class="about-img" src="assets/quem-sou.jpg" srcset="assets/quem-sou-720.jpg 720w, assets/quem-sou.jpg 1600w" sizes="(min-width: 768px) 55vw, 100vw" width="1000" height="1000" alt="Pessoa segurando sacolas personalizadas de confeitaria" loading="lazy" decoding="async">
       <div class="about-copy">
         <p class="eyebrow">SUA MARCA EM CADA DETALHE</p>
         <h2>32 anos, +1.695 projetos exclusivos e +20.273 clientes satisfeitos</h2>
@@ -637,14 +637,14 @@ const site = {
     {
       "titulo": "Autoridade",
       "texto": "Fortaleça a identidade da sua marca, reforce valores e crie conexão com o público.",
-      "imagem": "assets/beneficio-identidade.webp",
-      "alt": "Sacola azul Santo Doce personalizada com recorte de coelho"
+      "imagem": "assets/beneficio-identidade.jpg",
+      "alt": "Embalagem personalizada aberta com brigadeiros"
     },
     {
       "titulo": "Mais vendas",
       "texto": "Monte kits especiais, valorize o presente e trabalhe o tíquete médio.",
-      "imagem": "assets/beneficio-aumento-vendas.webp",
-      "alt": "Embalagens verdes da Maggiore Doceria com doces de Páscoa"
+      "imagem": "assets/beneficio-aumento-vendas.jpg",
+      "alt": "Caixa personalizada aberta com brigadeiros"
     },
     {
       "titulo": "Diferenciação",
@@ -655,154 +655,74 @@ const site = {
     {
       "titulo": "Experiência única",
       "texto": "Crie uma experiência marcante e transforme cada entrega em uma lembrança especial.",
-      "imagem": "assets/beneficio-experiencia.webp",
-      "alt": "Sacola amarela Florença Doceria com alças douradas"
+      "imagem": "assets/beneficio-experiencia.jpg",
+      "alt": "Fatia de bolo em embalagem rosa personalizada"
     }
   ],
   "portfolio": [
     {
-      "src": "assets/portfolio-01.webp",
-      "alt": "Exemplo 1 de embalagem personalizada Azure"
+      "src": "assets/portfolio-01.jpg",
+      "alt": "Pessoa apresenta uma caixa personalizada para bolo"
     },
     {
-      "src": "assets/portfolio-03.webp",
-      "alt": "Exemplo 3 de embalagem personalizada Azure"
+      "src": "assets/portfolio-02.jpg",
+      "alt": "Pessoa apresenta caixa personalizada com bolo"
     },
     {
-      "src": "assets/portfolio-05.webp",
-      "alt": "Exemplo 5 de embalagem personalizada Azure"
+      "src": "assets/portfolio-03.png",
+      "alt": "Embalagem transparente personalizada com doces"
     },
     {
-      "src": "assets/portfolio-06.webp",
-      "alt": "Exemplo 6 de embalagem personalizada Azure"
+      "src": "assets/portfolio-04.jpg",
+      "alt": "Caixa rosa personalizada para fatia de bolo"
     },
     {
-      "src": "assets/portfolio-07.webp",
-      "alt": "Exemplo 7 de embalagem personalizada Azure"
+      "src": "assets/portfolio-05.png",
+      "alt": "Caixa personalizada com doces e laço vermelho"
     },
     {
-      "src": "assets/portfolio-08.webp",
-      "alt": "Exemplo 8 de embalagem personalizada Azure"
+      "src": "assets/portfolio-06.jpg",
+      "alt": "Embalagem personalizada para cookies"
     },
     {
-      "src": "assets/portfolio-09.webp",
-      "alt": "Exemplo 9 de embalagem personalizada Azure"
+      "src": "assets/portfolio-07.jpg",
+      "alt": "Caixa personalizada para doces"
     },
     {
-      "src": "assets/portfolio-10.webp",
-      "alt": "Exemplo 10 de embalagem personalizada Azure"
+      "src": "assets/portfolio-08.png",
+      "alt": "Caixa presenteável personalizada para manteigas"
     },
     {
-      "src": "assets/portfolio-11.webp",
-      "alt": "Exemplo 11 de embalagem personalizada Azure"
+      "src": "assets/portfolio-09.jpg",
+      "alt": "Cesta personalizada com produtos de confeitaria"
     },
     {
-      "src": "assets/portfolio-12.webp",
-      "alt": "Exemplo 12 de embalagem personalizada Azure"
+      "src": "assets/portfolio-10.jpg",
+      "alt": "Embalagem personalizada para cookie"
     },
     {
-      "src": "assets/portfolio-13.webp",
-      "alt": "Exemplo 13 de embalagem personalizada Azure"
+      "src": "assets/portfolio-11.png",
+      "alt": "Embalagem forneável personalizada para salgados"
     },
     {
-      "src": "assets/portfolio-14.webp",
-      "alt": "Exemplo 14 de embalagem personalizada Azure"
+      "src": "assets/portfolio-12.jpg",
+      "alt": "Papel de embrulho personalizado para confeitaria"
     },
     {
-      "src": "assets/portfolio-15.webp",
-      "alt": "Exemplo 15 de embalagem personalizada Azure"
+      "src": "assets/portfolio-13.png",
+      "alt": "Sacola plástica personalizada"
     },
     {
-      "src": "assets/portfolio-16.webp",
-      "alt": "Exemplo 16 de embalagem personalizada Azure"
+      "src": "assets/portfolio-14.jpg",
+      "alt": "Sacolas personalizadas de confeitaria"
     },
     {
-      "src": "assets/portfolio-17.webp",
-      "alt": "Exemplo 17 de embalagem personalizada Azure"
+      "src": "assets/portfolio-15.jpg",
+      "alt": "Sacola personalizada azul"
     },
     {
-      "src": "assets/portfolio-18.webp",
-      "alt": "Exemplo 18 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-19.webp",
-      "alt": "Exemplo 19 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-20.webp",
-      "alt": "Exemplo 20 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-21.webp",
-      "alt": "Exemplo 21 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-22.webp",
-      "alt": "Exemplo 22 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-23.webp",
-      "alt": "Exemplo 23 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-24.webp",
-      "alt": "Exemplo 24 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-25.webp",
-      "alt": "Exemplo 25 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-27.webp",
-      "alt": "Exemplo 27 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-28.webp",
-      "alt": "Exemplo 28 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-29.webp",
-      "alt": "Exemplo 29 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-30.webp",
-      "alt": "Exemplo 30 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-32.webp",
-      "alt": "Exemplo 32 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-33.webp",
-      "alt": "Exemplo 33 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-34.webp",
-      "alt": "Exemplo 34 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-35.webp",
-      "alt": "Exemplo 35 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-36.webp",
-      "alt": "Exemplo 36 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-02.webp",
-      "alt": "Exemplo 2 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-04.webp",
-      "alt": "Exemplo 4 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-26.webp",
-      "alt": "Exemplo 26 de embalagem personalizada Azure"
-    },
-    {
-      "src": "assets/portfolio-31.webp",
-      "alt": "Exemplo 31 de embalagem personalizada Azure"
+      "src": "assets/portfolio-16.png",
+      "alt": "Tubolata personalizada Poppin"
     }
   ],
   "avaliacoes": [
@@ -852,8 +772,11 @@ function placeholder(motivo, label) {
 }
 /* Fotografias têm versões -480 para telas pequenas. */
 function srcset(src, sizes) {
-  if (!sizes || !/^assets\/(portfolio|estilo)-[\w-]+\.webp$/.test(src)) return "";
-  return ` srcset="${src.replace(/\.webp$/, "-480.webp")} 480w, ${src} 900w" sizes="${sizes}"`;
+  const match = src.match(/^assets\/(portfolio|estilo)-[\w-]+\.(webp|jpg|png)$/);
+  if (!sizes || !match) return "";
+  const extension = `.${match[2]}`;
+  const small = `${src.slice(0, -extension.length)}-480${extension}`;
+  return ` srcset="${small} 480w, ${src} 900w" sizes="${sizes}"`;
 }
 function media(src, alt, motivo, lazy = true, sizes = "") {
   return src ? `<span class="ph"><img src="${esc(src)}"${srcset(src, sizes)} alt="${esc(alt)}" ${lazy ? 'loading="lazy"' : ""} decoding="async" draggable="false"></span>` : placeholder(motivo, alt);
