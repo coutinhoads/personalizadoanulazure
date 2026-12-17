@@ -111,6 +111,9 @@ button { font: inherit; }
 .h2 { font-size: 1.875rem; line-height: 1.15; text-align: center; }
 @media (min-width: 768px) { .h2 { font-size: 2.25rem; } }
 .lead { font-size: .875rem; color: var(--muted-fg); text-align: center; margin: 1rem auto 0; max-width: 28rem; line-height: 1.6; }
+.gallery-models { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.45rem; max-width:38rem; }
+.gallery-models-label { flex-basis:100%; margin-bottom:.1rem; }
+.gallery-tag { display:inline-flex; align-items:center; padding:.28rem .65rem; border:1px solid var(--border); border-radius:999px; background:var(--card); color:var(--foreground); font-size:.78rem; line-height:1.25; white-space:nowrap; }
 .eyebrow { font-size: .75rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
 .icon { width: 1rem; height: 1rem; flex: none; }
 
@@ -230,6 +233,12 @@ button { font: inherit; }
 .about-copy { min-width: 0; }
 .about-copy h2 { font-size: 1.875rem; line-height: 1.15; }
 @media (min-width: 768px) { .about-copy h2 { font-size: 2.25rem; } }
+#sobre .stat-number { display:inline-block; transition:opacity .55s ease, transform .55s ease; }
+#sobre.stats-pending .stat-number { opacity:0; transform:translateY(.35em); }
+#sobre.stats-visible .stat-number { opacity:1; transform:translateY(0); }
+#sobre.stats-visible .stat-two { transition-delay:.12s; }
+#sobre.stats-visible .stat-three { transition-delay:.24s; }
+@media (prefers-reduced-motion: reduce) { #sobre .stat-number { opacity:1; transform:none; transition:none; } }
 .about-copy p { margin-top: 1.25rem; line-height: 1.7; color: var(--muted-fg); max-width: 38rem; }
 .about-copy .link-accent { margin-top: 1.75rem; letter-spacing: .04em; text-transform: uppercase; }
 
@@ -499,12 +508,12 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 <main>
   <section class="band-card">
     <div class="wrap section">
-      <h2 class="h2" style="margin-bottom:2.5rem">Por que grandes marcas personalizam?</h2>
-      <div id="styles" aria-label="Benefícios das embalagens personalizadas">
+      <h2 class="h2" style="margin-bottom:2.5rem">Etapas da personalização</h2>
+      <div id="styles" aria-label="Etapas da personalização">
         <div class="styles-viewport" id="styles-viewport"><div class="styles-track" id="styles-track"></div></div>
         <div class="ctrls">
-          <button type="button" class="ctrl" id="styles-prev" aria-label="Estilo anterior"><svg><use href="#i-left"/></svg></button>
-          <button type="button" class="ctrl" id="styles-next" aria-label="Próximo estilo"><svg><use href="#i-right"/></svg></button>
+          <button type="button" class="ctrl" id="styles-prev" aria-label="Etapa anterior"><svg><use href="#i-left"/></svg></button>
+          <button type="button" class="ctrl" id="styles-next" aria-label="Próxima etapa"><svg><use href="#i-right"/></svg></button>
         </div>
       </div>
     </div>
@@ -512,7 +521,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 
   <section class="wrap section" id="portfolio">
     <h2 class="h2">Autoridade, experiência e fidelização que aumentam suas vendas</h2>
-    <p class="lead">Conheça modelos para sacolas, bolos, doces, cupcakes, brownies, macarons e presentes.</p>
+    <p class="lead gallery-models"><span class="gallery-models-label">Modelos personalizáveis:</span><span class="gallery-tag">Sacolas</span><span class="gallery-tag">Bolos</span><span class="gallery-tag">Doces</span><span class="gallery-tag">Cupcakes</span><span class="gallery-tag">Brownies</span><span class="gallery-tag">Macarons</span><span class="gallery-tag">Presentes</span></p>
     <div class="grid-pf" id="portfolio-grid"></div>
     <div class="center"><button type="button" class="btn btn-more" id="show-more">Ver mais embalagens</button></div>
   </section>
@@ -574,7 +583,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
       <img class="about-img" src="assets/quem-sou.jpg" srcset="assets/quem-sou-720.jpg 720w, assets/quem-sou.jpg 1600w" sizes="(min-width: 768px) 55vw, 100vw" width="1000" height="1000" alt="Pessoa segurando sacolas personalizadas de confeitaria" loading="lazy" decoding="async">
       <div class="about-copy">
         <p class="eyebrow">SUA MARCA EM CADA DETALHE</p>
-        <h2>32 anos, +1.695 projetos exclusivos e +20.273 clientes satisfeitos</h2>
+        <h2><span class="stat-number stat-one">32</span> anos, <span class="stat-number stat-two">+1.695</span> projetos exclusivos e <span class="stat-number stat-three">+20.273</span> clientes satisfeitos</h2>
         <p>Embalagens personalizadas ajudam a diferenciar sua marca da concorrência, reforçar a identidade visual e valorizar cada entrega.</p>
         <p>Além de destacar seus produtos, uma apresentação especial cria memória de marca e fortalece a conexão com o público.</p>
         <p>Papel certificado, tintas atóxicas, boas práticas de produção e especialistas em embalagens para alimentos.</p>
@@ -635,28 +644,34 @@ const site = {
   ],
   "estilos": [
     {
-      "titulo": "Autoridade",
-      "texto": "Fortaleça a identidade da sua marca, reforce valores e crie conexão com o público.",
+      "titulo": "Definição do modelo",
+      "texto": "Escolha do modelo de embalagem.",
+      "imagem": "assets/portfolio-14.jpg",
+      "alt": "Sacolas personalizadas de confeitaria"
+    },
+    {
+      "titulo": "Desenvolvimento da arte",
+      "texto": "Criação da arte para o modelo escolhido.",
       "imagem": "assets/beneficio-identidade.jpg",
       "alt": "Embalagem personalizada aberta com brigadeiros"
     },
     {
-      "titulo": "Mais vendas",
-      "texto": "Monte kits especiais, valorize o presente e trabalhe o tíquete médio.",
-      "imagem": "assets/beneficio-aumento-vendas.jpg",
-      "alt": "Caixa personalizada aberta com brigadeiros"
+      "titulo": "Produção",
+      "texto": "Produção das embalagens personalizadas.",
+      "imagem": "assets/portfolio-03.png",
+      "alt": "Embalagem transparente personalizada com doces"
     },
     {
-      "titulo": "Diferenciação",
-      "texto": "Diferencie-se da concorrência. Destaque seus produtos, crie memória de marca e agregue valor.",
-      "imagem": "assets/beneficio-diferenciacao.webp",
-      "alt": "Caixa rosa personalizada Coelhinhos Gourmet para doces de Páscoa"
+      "titulo": "Entrega",
+      "texto": "Entrega do pedido.",
+      "imagem": "assets/portfolio-15.jpg",
+      "alt": "Pessoa segurando sacola personalizada azul"
     },
     {
-      "titulo": "Experiência única",
-      "texto": "Crie uma experiência marcante e transforme cada entrega em uma lembrança especial.",
-      "imagem": "assets/beneficio-experiencia.jpg",
-      "alt": "Fatia de bolo em embalagem rosa personalizada"
+      "titulo": "Venda",
+      "texto": "Venda do produto com a embalagem personalizada.",
+      "imagem": "assets/portfolio-01.jpg",
+      "alt": "Pessoa apresenta uma caixa personalizada para bolo"
     }
   ],
   "portfolio": [
@@ -750,6 +765,19 @@ const site = {
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const statsSection = $("sobre");
+if (statsSection && !reduced && "IntersectionObserver" in window) {
+  statsSection.classList.add("stats-pending");
+  const statsObserver = new IntersectionObserver((entries, observer) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      statsSection.classList.remove("stats-pending");
+      statsSection.classList.add("stats-visible");
+      observer.disconnect();
+    }
+  }, { threshold: 0.2 });
+  statsObserver.observe(statsSection);
+}
 
 /* Fallback visual para eventual mídia indisponível. */
 const motifs = {
