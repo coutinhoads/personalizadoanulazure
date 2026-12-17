@@ -152,7 +152,7 @@ button { font: inherit; }
 
 /* MARQUEE */
 .marquee { position: relative; z-index: 1; border-block: 1px solid var(--border); background: var(--secondary); padding-block: .75rem; overflow: hidden; display: flex; }
-.marquee-track { display: flex; flex: none; align-items: center; gap: 2rem; padding-right: 2rem; white-space: nowrap; animation: marquee 30s linear infinite; }
+.marquee-track { display: flex; flex: none; align-items: center; gap: 2rem; padding-right: 2rem; white-space: nowrap; animation: marquee 48s linear infinite; }
 .marquee span { display: inline-flex; align-items: center; gap: 2rem; font-size: .75rem; font-weight: 500; letter-spacing: .3em; text-transform: uppercase; color: var(--muted-fg); }
 .marquee b { color: var(--accent); font-weight: 400; }
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -429,9 +429,9 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 @media(prefers-reduced-motion:reduce) {.benefit-dot {transition:none;}}
 
 
-/* Banner Páscoa Azure: arte enviada pela cliente, enquadramento por dispositivo. */
+/* Banner principal: enquadramento responsivo para o destaque do produto. */
 @media (max-width: 899px) {
-  .hero { background:#faf7ef url('assets/banner-800.jpg?v=20261117new') center bottom / cover no-repeat; }
+  .hero { background:#faf7ef url('assets/portfolio-16.png?v=hero-20261217') center bottom / cover no-repeat; }
   .hero > img { display:none; }
   .hero::after { background:linear-gradient(180deg,rgba(255,252,246,.50) 0%,rgba(255,252,246,.20) 38%,rgba(255,252,246,0) 72%); }
   .hero-inner { min-height:min(810px,92svh); align-items:flex-start; padding-block:clamp(7rem,15svh,10rem) 3rem; }
@@ -474,7 +474,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 <meta property="og:description" content="Personalize embalagens para o seu negócio e transforme cada entrega em experiência de marca.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:image" content="assets/banner.jpg?v=20261117new">
+<meta property="og:image" content="assets/portfolio-16.png?v=hero-20261217">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
@@ -493,7 +493,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 </svg>
 
 <header class="hero">
-  <img src="assets/banner.jpg?v=20261117new" width="1086" height="958" alt="Caixa gaveta personalizada com doces" fetchpriority="high" decoding="async">
+  <img src="assets/portfolio-16.png?v=hero-20261217" width="900" height="1127" alt="Lata amarela personalizada para pipoca" fetchpriority="high" decoding="async">
   <div class="wrap hero-inner">
     <div class="hero-copy">
       <div class="hero-logo"><img src="assets/logo-azure.png" width="236" height="146" alt="Azure Personalizados" decoding="async"></div>
