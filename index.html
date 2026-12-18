@@ -113,7 +113,9 @@ button { font: inherit; }
 .lead { font-size: .875rem; color: var(--muted-fg); text-align: center; margin: 1rem auto 0; max-width: 28rem; line-height: 1.6; }
 .gallery-models { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.45rem; max-width:38rem; }
 .gallery-models-label { flex-basis:100%; margin-bottom:.1rem; }
-.gallery-tag { display:inline-flex; align-items:center; padding:.28rem .65rem; border:1px solid var(--border); border-radius:999px; background:var(--card); color:var(--foreground); font-size:.78rem; line-height:1.25; white-space:nowrap; }
+.gallery-tag { display:inline-flex; align-items:center; padding:.28rem .65rem; border:1px solid var(--border); border-radius:999px; background:var(--card); color:var(--foreground); font:inherit; font-size:.78rem; line-height:1.25; white-space:nowrap; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease; }
+.gallery-tag:hover { transform:translateY(-1px); border-color:var(--accent); }
+.gallery-tag[aria-pressed="true"] { border-color:var(--primary); background:var(--primary); color:var(--primary-fg); }
 .eyebrow { font-size: .75rem; font-weight: 500; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); }
 .icon { width: 1rem; height: 1rem; flex: none; }
 
@@ -159,14 +161,35 @@ button { font: inherit; }
 
 /* ESTILOS */
 .band-card { background: var(--card); border-top: 1px solid var(--border); }
-.styles-viewport { overflow: hidden; padding-bottom: .5rem; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
-.styles-viewport.dragging { cursor: grabbing; }
-.styles-track { display: flex; width: max-content; will-change: transform; }
-.styles-copy { display: flex; }
-.style-card { width: 15rem; flex: none; padding-right: 1.5rem; }
-@media (min-width: 640px) { .style-card { width: 19rem; } }
-.style-card h3 { margin-top: 1.25rem; font-size: 1.25rem; }
-.style-card p { margin-top: .5rem; font-size: .875rem; line-height: 1.6; color: var(--muted-fg); }
+.styles-progress { position:relative; max-width:52rem; margin:0 auto 1.75rem; }
+.styles-progress-track { position:absolute; z-index:0; top:1rem; left:10%; width:80%; height:2px; background:var(--border); }
+.styles-progress-fill { display:block; width:0; height:100%; background:var(--accent); transition:width .38s ease; }
+.styles-progress-nodes { position:relative; z-index:1; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin:0; padding:0; list-style:none; }
+.styles-step-item { min-width:0; }
+.styles-step-node { display:grid; justify-items:center; gap:.4rem; width:100%; min-width:0; padding:0 .1rem; border:0; background:transparent; color:var(--muted-fg); font:inherit; cursor:pointer; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.styles-step-number { display:grid; place-items:center; width:2rem; height:2rem; border:1px solid var(--border); border-radius:50%; background:var(--background); color:var(--muted-fg); font-size:.76rem; font-weight:600; line-height:1; transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease; }
+.styles-step-node[aria-current="step"] .styles-step-number { transform:scale(1.08); border-color:var(--primary); background:var(--primary); color:var(--primary-fg); }
+.styles-step-node.is-complete .styles-step-number { border-color:var(--accent); background:var(--secondary); color:var(--accent); }
+.styles-step-label { max-width:100%; color:var(--muted-fg); font-size:.67rem; line-height:1.15; text-align:center; }
+.styles-step-node[aria-current="step"] .styles-step-label { color:var(--foreground); font-weight:600; }
+.styles-viewport { overflow:hidden; padding-bottom:.25rem; touch-action:pan-y; user-select:none; -webkit-user-select:none; cursor:grab; }
+.styles-viewport:active { cursor:grabbing; }
+.styles-track { display:block; width:100%; }
+.style-card { width:min(100%,34rem); margin:0 auto; padding:0; }
+.style-card .ph { aspect-ratio:4/5; border-radius:.85rem; }
+.style-card-copy { text-align:center; }
+.style-card-kicker { margin:1rem 0 .15rem; color:var(--accent); font-size:.7rem; font-weight:600; letter-spacing:.16em; text-transform:uppercase; }
+.style-card h3 { margin-top:.25rem; font-size:1.55rem; line-height:1.15; }
+.style-card p:not(.style-card-kicker) { margin:.45rem auto 0; max-width:30rem; font-size:.9rem; line-height:1.55; color:var(--muted-fg); }
+.style-card.is-entering { animation:style-step-enter .34s cubic-bezier(.22,1,.36,1) both; }
+@keyframes style-step-enter { from { opacity:0; transform:translateX(var(--step-from,1rem)); } to { opacity:1; transform:translateX(0); } }
+.styles-controls { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:.7rem; max-width:34rem; margin:1.35rem auto 0; }
+.styles-controls .ctrl { display:inline-flex; align-items:center; justify-content:center; gap:.3rem; width:auto; min-width:2.8rem; min-height:2.8rem; padding:.45rem .55rem; border-radius:999px; font-size:.88rem; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.styles-controls .ctrl:first-child { justify-self:start; }
+.styles-controls .ctrl:last-child { justify-self:end; }
+.styles-controls .ctrl:disabled { opacity:.42; cursor:default; }
+.styles-count { color:var(--muted-fg); font-size:.82rem; font-variant-numeric:tabular-nums; white-space:nowrap; }
+@media (min-width:640px) { .styles-progress { margin-bottom:2rem; } .styles-step-number { width:2.25rem; height:2.25rem; } .styles-progress-track { top:1.125rem; } .styles-step-label { font-size:.76rem; } }
 .style-card a { display: inline-block; margin-top: .75rem; font-size: .8rem; font-weight: 500; color: var(--accent); text-underline-offset: 4px; }
 .ctrls { margin-top: 1.25rem; display: flex; justify-content: center; gap: .75rem; }
 .ctrl {
@@ -191,6 +214,8 @@ button { font: inherit; }
 .pf-item { padding: 0; border: 0; background: none; border-radius: .75rem; overflow: hidden; cursor: zoom-in; display: block; }
 .pf-item .ph { border-radius: .75rem; transition: transform .3s ease; }
 .pf-item:hover .ph { transform: scale(1.04); }
+.pf-item.is-focused { position:relative; z-index:2; animation:gallery-focus .9s cubic-bezier(.22,1,.36,1); box-shadow:0 12px 28px oklch(0.2 0.015 45 / .22); }
+@keyframes gallery-focus { 0% { transform:translateY(0) scale(1); } 42% { transform:translateY(-7px) scale(1.035); } 100% { transform:translateY(0) scale(1); } }
 .center { margin-top: 2.5rem; display: flex; justify-content: center; }
 
 
@@ -303,7 +328,10 @@ footer { border-top: 1px solid var(--border); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
-  .btn, .pf-item .ph { transition: none; }
+  .styles-progress-fill, .styles-step-number { transition: none; }
+  .style-card.is-entering { animation: none; }
+  .btn, .pf-item .ph, .gallery-tag { transition: none; }
+  .pf-item.is-focused { animation:none; }
 }
 
 /* Identidade Azure aplicada à estrutura Victoria. Hero com fotografia livre e conteúdo fora da área focal. */
@@ -510,10 +538,15 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
     <div class="wrap section">
       <h2 class="h2" style="margin-bottom:2.5rem">Etapas da personalização</h2>
       <div id="styles" aria-label="Etapas da personalização">
-        <div class="styles-viewport" id="styles-viewport"><div class="styles-track" id="styles-track"></div></div>
-        <div class="ctrls">
-          <button type="button" class="ctrl" id="styles-prev" aria-label="Etapa anterior"><svg><use href="#i-left"/></svg></button>
-          <button type="button" class="ctrl" id="styles-next" aria-label="Próxima etapa"><svg><use href="#i-right"/></svg></button>
+        <div class="styles-progress" role="group" aria-label="Progresso das etapas">
+          <div class="styles-progress-track" aria-hidden="true"><span class="styles-progress-fill" id="styles-progress-fill"></span></div>
+          <ol class="styles-progress-nodes" id="styles-progress-nodes"></ol>
+        </div>
+        <div class="styles-viewport" id="styles-viewport"><div class="styles-track" id="styles-track" aria-live="polite" aria-atomic="true"></div></div>
+        <div class="ctrls styles-controls" role="group" aria-label="Navegar entre as etapas">
+          <button type="button" class="ctrl" id="styles-prev" aria-label="Voltar para a etapa anterior" aria-controls="styles-track"><svg><use href="#i-left"/></svg><span>Anterior</span></button>
+          <p class="styles-count" id="styles-count" aria-live="polite">Etapa 1 de 5</p>
+          <button type="button" class="ctrl" id="styles-next" aria-label="Avançar para a próxima etapa" aria-controls="styles-track"><span>Próxima</span><svg><use href="#i-right"/></svg></button>
         </div>
       </div>
     </div>
@@ -521,7 +554,7 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
 
   <section class="wrap section" id="portfolio">
     <h2 class="h2">Autoridade, experiência e fidelização que aumentam suas vendas</h2>
-    <p class="lead gallery-models"><span class="gallery-models-label">Modelos personalizáveis:</span><span class="gallery-tag">Sacolas</span><span class="gallery-tag">Bolos</span><span class="gallery-tag">Doces</span><span class="gallery-tag">Cupcakes</span><span class="gallery-tag">Brownies</span><span class="gallery-tag">Macarons</span><span class="gallery-tag">Presentes</span></p>
+    <p class="lead gallery-models"><span class="gallery-models-label">Modelos personalizáveis:</span><button type="button" class="gallery-tag" data-gallery-index="13" aria-controls="portfolio-grid" aria-pressed="false">Sacolas</button><button type="button" class="gallery-tag" data-gallery-index="0" aria-controls="portfolio-grid" aria-pressed="false">Bolos</button><button type="button" class="gallery-tag" data-gallery-index="2" aria-controls="portfolio-grid" aria-pressed="false">Doces</button><button type="button" class="gallery-tag" data-gallery-index="4" aria-controls="portfolio-grid" aria-pressed="false">Cupcakes</button><button type="button" class="gallery-tag" data-gallery-index="5" aria-controls="portfolio-grid" aria-pressed="false">Brownies</button><button type="button" class="gallery-tag" data-gallery-index="2" aria-controls="portfolio-grid" aria-pressed="false">Macarons</button><button type="button" class="gallery-tag" data-gallery-index="8" aria-controls="portfolio-grid" aria-pressed="false">Presentes</button></p>
     <div class="grid-pf" id="portfolio-grid"></div>
     <div class="center"><button type="button" class="btn btn-more" id="show-more">Ver mais embalagens</button></div>
   </section>
@@ -814,54 +847,56 @@ function media(src, alt, motivo, lazy = true, sizes = "") {
 const words = [...site.marquee, ...site.marquee, ...site.marquee, ...site.marquee];
 $("marquee").innerHTML = words.map((w) => `<span>${w} <b>•</b></span>`).join("");
 
-/* Estilos: carrossel contínuo, pausa no hover, arrasto e setas */
+/* Etapas: navegação sequencial, marcadores clicáveis e gesto horizontal */
 (function () {
   const track = $("styles-track"), viewport = $("styles-viewport");
-  const card = (e) => `<article class="style-card">${media(e.imagem, e.alt || e.titulo, e.motivo, true, "(min-width: 640px) 19rem, 15rem")}<h3>${e.titulo}</h3><p>${e.texto}</p></article>`;
-  track.innerHTML = [0, 1, 2, 3].map((c) => `<div class="styles-copy"${c ? ' aria-hidden="true"' : ""}>${site.estilos.map(card).join("")}</div>`).join("");
-  track.querySelectorAll('.styles-copy[aria-hidden] a').forEach((a) => a.tabIndex = -1);
-  const copy = track.firstElementChild;
-  const st = { paused: false, pos: 0, target: null, drag: null, moved: 0 };
-  /* largura medida só quando muda e animação parada fora da tela: evita reflow a cada quadro */
-  let copyW = copy.offsetWidth, visivel = true;
-  if (window.ResizeObserver) new ResizeObserver(() => { copyW = copy.offsetWidth; }).observe(copy);
-  else window.addEventListener("resize", () => { copyW = copy.offsetWidth; });
-  if (window.IntersectionObserver) new IntersectionObserver((en) => { visivel = en[0].isIntersecting; }, { rootMargin: "100px" }).observe(viewport);
-  let last = performance.now();
-  function tick(ts) {
-    const dt = Math.min((ts - last) / 1000, 0.1); last = ts;
-    const w = copyW;
-    if (w > 0 && visivel) {
-      if (st.drag) {} else if (st.target !== null) {
-        const d = st.target - st.pos;
-        if (Math.abs(d) < 0.5) { st.pos = st.target; st.target = null; } else st.pos += d * Math.min(1, dt * 9);
-      } else if (!st.paused && !reduced) st.pos += (w / 14) * dt;
-      if (st.pos >= w) { st.pos -= w; if (st.target !== null) st.target -= w; if (st.drag) st.drag.pos -= w; }
-      else if (st.pos < 0) { st.pos += w; if (st.target !== null) st.target += w; if (st.drag) st.drag.pos += w; }
-      track.style.transform = `translate3d(${-st.pos}px,0,0)`;
-    }
-    requestAnimationFrame(tick);
+  const progressNodes = $("styles-progress-nodes"), progressFill = $("styles-progress-fill");
+  const previous = $("styles-prev"), next = $("styles-next"), count = $("styles-count");
+  const labels = ["Modelo", "Arte", "Produção", "Entrega", "Venda"];
+  const total = site.estilos.length;
+  if (!track || !viewport || !progressNodes || !progressFill || !previous || !next || !count || !total) return;
+  let active = 0, pointerStart = null;
+
+  progressNodes.innerHTML = site.estilos.map((item, i) => `<li class="styles-step-item"><button type="button" class="styles-step-node" data-step="${i}" aria-label="Ir para a etapa ${i + 1}: ${esc(item.titulo)}" aria-controls="styles-track"><span class="styles-step-number" aria-hidden="true">${i + 1}</span><span class="styles-step-label">${labels[i] || esc(item.titulo)}</span></button></li>`).join("");
+
+  function render(index, direction = 1) {
+    active = Math.max(0, Math.min(total - 1, index));
+    const item = site.estilos[active];
+    const origin = direction < 0 ? "-1rem" : "1rem";
+    track.innerHTML = `<article class="style-card is-entering" role="group" aria-roledescription="slide" aria-label="Etapa ${active + 1} de ${total}: ${esc(item.titulo)}" style="--step-from:${origin}">${media(item.imagem, item.alt || item.titulo, item.motivo, false, "(min-width: 640px) 34rem, calc(100vw - 3rem)")}<div class="style-card-copy"><p class="style-card-kicker">Etapa ${String(active + 1).padStart(2, "0")}</p><h3>${esc(item.titulo)}</h3><p>${esc(item.texto)}</p></div></article>`;
+    progressNodes.querySelectorAll(".styles-step-node").forEach((button, i) => {
+      if (i === active) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+      button.classList.toggle("is-complete", i < active);
+    });
+    progressFill.style.width = `${(active / Math.max(1, total - 1)) * 100}%`;
+    previous.disabled = active === 0;
+    next.disabled = active === total - 1;
+    count.textContent = `Etapa ${active + 1} de ${total}`;
   }
-  requestAnimationFrame(tick);
-  const step = (dir) => { const c = copy.querySelector("article"); st.target = (st.target ?? st.pos) + dir * (c ? c.offsetWidth : 280); };
-  $("styles-prev").onclick = () => step(-1);
-  $("styles-next").onclick = () => step(1);
-  const box = $("styles");
-  box.addEventListener("mouseenter", () => st.paused = true);
-  box.addEventListener("mouseleave", () => { st.paused = false; st.drag = null; viewport.classList.remove("dragging"); });
-  box.addEventListener("focusin", () => st.paused = true);
-  box.addEventListener("focusout", () => st.paused = false);
-  viewport.addEventListener("pointerdown", (e) => { st.drag = { x: e.clientX, pos: st.pos }; st.target = null; st.moved = 0; viewport.classList.add("dragging"); });
-  viewport.addEventListener("pointermove", (e) => { if (st.drag) { st.moved = Math.abs(e.clientX - st.drag.x); st.pos = st.drag.pos - (e.clientX - st.drag.x); } });
-  const end = () => { st.drag = null; viewport.classList.remove("dragging"); };
-  viewport.addEventListener("pointerup", end);
-  viewport.addEventListener("pointercancel", end);
-  viewport.addEventListener("click", (e) => {
-    const a = e.target.closest("a[data-estilo]");
-    if (!a) return;
-    if (st.moved > 6) { e.preventDefault(); return; }
-    $("estilo").value = a.dataset.estilo;
+
+  const goTo = (index) => {
+    if (index < 0 || index >= total || index === active) return;
+    render(index, index > active ? 1 : -1);
+  };
+  previous.addEventListener("click", () => goTo(active - 1));
+  next.addEventListener("click", () => goTo(active + 1));
+  progressNodes.addEventListener("click", (event) => {
+    const button = event.target.closest(".styles-step-node");
+    if (button) goTo(Number(button.dataset.step));
   });
+  viewport.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    pointerStart = { x:event.clientX, y:event.clientY };
+  });
+  viewport.addEventListener("pointerup", (event) => {
+    if (!pointerStart) return;
+    const dx = event.clientX - pointerStart.x, dy = event.clientY - pointerStart.y;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) goTo(active + (dx < 0 ? 1 : -1));
+    pointerStart = null;
+  });
+  viewport.addEventListener("pointercancel", () => pointerStart = null);
+  render(0, 1);
 })();
 
 /* Portfólio + lightbox */
@@ -869,13 +904,15 @@ $("marquee").innerHTML = words.map((w) => `<span>${w} <b>•</b></span>`).join("
   const grid = $("portfolio-grid");
   grid.innerHTML = site.portfolio.map((f, i) => `<button type="button" class="pf-item" data-i="${i}" ${i >= 12 ? 'hidden' : ''} aria-label="Ampliar: ${esc(f.alt)}">${media(f.src, f.alt, f.motivo, true, "(min-width: 768px) 23rem, 50vw")}</button>`).join("");
   const more = $("show-more");
-  more.addEventListener("click", () => {
+  const revealAll = () => {
     grid.querySelectorAll(".pf-item[hidden]").forEach((el) => {el.hidden = false;});
     more.hidden = true;
-  });
+  };
+  more.addEventListener("click", revealAll);
   const lb = $("lightbox");
   let cur = null, opener = null;
   const n = site.portfolio.length;
+  let focusedItem = null, focusTimer;
   function show(i) {
     cur = (i + n) % n;
     const f = site.portfolio[cur];
@@ -884,6 +921,21 @@ $("marquee").innerHTML = words.map((w) => `<span>${w} <b>•</b></span>`).join("
   }
   function open(i, btn) { opener = btn; show(i); lb.hidden = false; document.body.style.overflow = "hidden"; $("lb-close").focus(); }
   function close() { lb.hidden = true; cur = null; document.body.style.overflow = ""; if (opener) opener.focus(); }
+  document.querySelectorAll("[data-gallery-index]").forEach((tag) => tag.addEventListener("click", () => {
+    const index = Number(tag.dataset.galleryIndex);
+    const target = grid.querySelector(`.pf-item[data-i="${index}"]`);
+    if (!target) return;
+    if (target.hidden) revealAll();
+    document.querySelectorAll("[data-gallery-index]").forEach((button) => button.setAttribute("aria-pressed", String(button === tag)));
+    if (focusedItem) focusedItem.classList.remove("is-focused");
+    clearTimeout(focusTimer);
+    focusedItem = target;
+    target.classList.remove("is-focused");
+    void target.offsetWidth;
+    target.classList.add("is-focused");
+    target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center", inline: "nearest" });
+    focusTimer = setTimeout(() => target.classList.remove("is-focused"), 1100);
+  }));
   grid.addEventListener("click", (e) => { const b = e.target.closest(".pf-item"); if (b) open(+b.dataset.i, b); });
   lb.addEventListener("click", (e) => { if (e.target === lb || e.target.id === "lb-caption") close(); });
   $("lb-close").onclick = close;
