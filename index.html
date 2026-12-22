@@ -45,6 +45,64 @@ fbq('trackSingle','1457204787817260','PageView');
 })();
 </script>
 
+<!-- Google Ads: conversão apenas após confirmação de envio do formulário Bitrix24 196. -->
+<script>
+(function () {
+  var conversionId = 'AW-11223404932';
+  var sendTo = 'AW-11223404932/HVa0CNHluKwYEISj3ucp';
+  var formId = '196';
+
+  window.dataLayer = window.dataLayer || [];
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () { window.dataLayer.push(arguments); };
+  }
+
+  // Reutiliza a Google tag se já existir; caso contrário, carrega uma única instância.
+  var tagScript = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+  if (!tagScript) {
+    tagScript = document.createElement('script');
+    tagScript.async = true;
+    tagScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + conversionId;
+    tagScript.id = 'google-ads-tag';
+    document.head.appendChild(tagScript);
+  }
+  if (!window.__azureGoogleAdsConfigured) {
+    window.gtag('js', new Date());
+    window.gtag('config', conversionId);
+    window.__azureGoogleAdsConfigured = true;
+  }
+
+  // O evento do Bitrix ocorre após validação e confirmação do envio.
+  // A trava impede duplicidade por eventos repetidos, duplo clique e reemissão na mesma página.
+  if (window.__azureGoogleAdsSuccessListenerInstalled) return;
+  window.__azureGoogleAdsSuccessListenerInstalled = true;
+  var conversionSent = false;
+
+  window.addEventListener('b24:form:send:success', function (event) {
+    var detail = event.detail || {};
+    var form = detail.object || {};
+    var identification = form.identification || {};
+    if (String(identification.id) !== formId || conversionSent) return;
+
+    conversionSent = true;
+    var callbackFinished = false;
+    var safetyTimer = window.setTimeout(function () {
+      callbackFinished = true;
+    }, 1200);
+
+    window.gtag('event', 'conversion', {
+      send_to: sendTo,
+      event_callback: function () {
+        if (callbackFinished) return;
+        callbackFinished = true;
+        window.clearTimeout(safetyTimer);
+      },
+      event_timeout: 1200
+    });
+  });
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Embalagens Personalizadas | Azure Embalagens</title>
 <meta name="description" content="Personalize embalagens para o seu negócio e transforme cada entrega em experiência de marca.">
