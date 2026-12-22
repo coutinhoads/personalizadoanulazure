@@ -605,6 +605,52 @@ footer .foot-note {color:#abc7ba;margin:1.1rem 0 0;max-width:33rem;font-size:.75
   .hero-sub { font-size: .9rem; }
 }
 
+
+/* Hero mobile: sem painel; destaque apenas na tipografia sobre a foto. */
+.hero-copy {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  padding: 0 !important;
+}
+@media (max-width: 899px) {
+  .hero::after { background: linear-gradient(180deg, rgba(255,252,246,.12) 0%, rgba(255,252,246,0) 55%, rgba(8,35,29,.08) 100%) !important; }
+  .hero-inner {
+    min-height: min(760px, 88svh) !important;
+    align-items: flex-start !important;
+    padding: clamp(2.8rem, 7svh, 4.5rem) 1.25rem 2rem !important;
+  }
+  .hero-copy { width: 100%; max-width: 35rem; text-align: center; }
+  .hero-logo { width: 104px; margin: 0 auto .85rem; background: transparent !important; border: 0 !important; box-shadow: none !important; }
+  .hero-kicker {
+    color: #174b3b !important;
+    font-size: .64rem !important;
+    font-weight: 700 !important;
+    letter-spacing: .15em !important;
+    text-shadow: 0 1px 8px rgba(255,255,255,.9);
+  }
+  .hero h1 {
+    color: #123c30 !important;
+    font-size: clamp(2.05rem, 8.2vw, 2.7rem) !important;
+    line-height: 1.04 !important;
+    letter-spacing: -.035em !important;
+    text-shadow: 0 1px 10px rgba(255,255,255,.95), 0 2px 18px rgba(255,255,255,.65) !important;
+  }
+  .hero-sub {
+    max-width: 27rem;
+    margin: .8rem auto 0 !important;
+    color: #173f33 !important;
+    font-size: 1rem !important;
+    font-weight: 500;
+    line-height: 1.5 !important;
+    text-shadow: 0 1px 9px rgba(255,255,255,.98), 0 2px 18px rgba(255,255,255,.7) !important;
+  }
+  .hero-sub strong { color: #0d382b !important; font-weight: 700 !important; }
+}
+
 </style>
 <meta property="og:title" content="Embalagens Personalizadas | Azure Embalagens">
 <meta property="og:description" content="Personalize embalagens para o seu negócio e transforme cada entrega em experiência de marca.">
